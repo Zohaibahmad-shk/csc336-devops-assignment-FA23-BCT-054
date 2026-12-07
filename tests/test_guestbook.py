@@ -49,9 +49,13 @@ def test_home_page_loads(driver):
     heading = driver.find_element(By.ID, "guestbook-heading")
     assert "Guestbook" in heading.text
 
-    # The notes list element is always rendered (empty when no notes).
-    notes_list = driver.find_element(By.ID, "notes-list")
-    assert notes_list.is_displayed()
+    # The notes list is always present in the DOM, but an empty <ul> has
+    # zero height, so is_displayed() is False while there are no notes yet.
+    # Presence in the DOM is the correct check here.
+    notes_list = WebDriverWait(driver, 10).until(
+        EC.presence_of_element_located((By.ID, "notes-list"))
+    )
+    assert notes_list is not None
 
     # The add-note form must be present.
     assert driver.find_element(By.ID, "note-form").is_displayed()
@@ -69,10 +73,9 @@ def test_add_note_appears_in_list(driver):
     text_box.send_keys(unique_note)
     driver.find_element(By.ID, "note-submit").click()
 
-    # After submit the app redirects back to / ; wait for the note text.
+    # After submit the app redirects back to / ; the page reloads, so a
+    # reference to the notes list found before the load completes goes
+    # stale. Re-locate the element on every poll instead.
     wait = WebDriverWait(driver, 15)
     wait.until(EC.url_to_be(APP_URL + "/"))
-    notes_list = wait.until(
-        EC.presence_of_element_located((By.ID, "notes-list"))
-    )
-    assert unique_note in notes_list.text
+    wait.until(lambda d: unique_note in d.find_element(By.ID, "notes-list").text)
