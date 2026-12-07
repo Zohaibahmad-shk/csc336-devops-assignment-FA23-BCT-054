@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guestbook - CSC336 DevOps Assignment 3</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; max-width: 640px;
+           margin: 2rem auto; padding: 0 1rem; color: #222; }
+    h1 { color: #1a5276; }
+    form { margin-bottom: 1.5rem; }
+    textarea { width: 100%; min-height: 70px; padding: 0.5rem;
+               font-size: 1rem; box-sizing: border-box; }
+    button { margin-top: 0.5rem; padding: 0.6rem 1.2rem; font-size: 1rem;
+             background: #1a5276; color: #fff; border: none;
+             cursor: pointer; }
+    ul { list-style: none; padding: 0; }
+    li { background: #f2f6f8; border-left: 4px solid #1a5276;
+         padding: 0.6rem 0.8rem; margin-bottom: 0.5rem; }
+    small { color: #666; }
+  </style>
+</head>
+<body>
+  <h1 id="guestbook-heading">Guestbook</h1>
+  <p>Leave a note in the guestbook. Notes are stored in PostgreSQL.</p>
+
+  <form id="note-form" action="/add" method="post">
+    <label for="note-text">Your note:</label><br>
+    <textarea id="note-text" name="note" rows="3" required
+              placeholder="Write your note here..."></textarea><br>
+    <button id="note-submit" type="submit">Add Note</button>
+  </form>
+
+  <h2>Notes</h2>
+  {% if notes %}
+  <ul id="notes-list">
+    {% for note in notes %}
+    <li>
+      {{ note.text }}
+      <br><small>{{ note.created_at }}</small>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p id="notes-empty">No notes yet. Be the first to sign the guestbook!</p>
+  <ul id="notes-list"></ul>
+  {% endif %}
+</body>
+</html>
