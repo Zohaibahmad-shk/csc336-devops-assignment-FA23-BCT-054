@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.db
+*.sqlite3
+instance/
+.flake8-exit
+lint-report.txt
+reports/
+# Pre-existing EC2 helper from earlier lab work; not part of this repo.
+aws_curl.py
+
+# Jenkins-side setup artifacts (created by a parallel setup process); not repo content.
+jenkins-job-config.xml
+jenkins-setup-pending.sh
+.pytest_cache/

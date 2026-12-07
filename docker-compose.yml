@@ -1,0 +1,29 @@
+# Reference only — documents the deployment topology.
+# The Jenkinsfile deploys with raw `docker` commands, not compose.
+# Run locally with:  docker compose up --build
+services:
+  db:
+    image: postgres:16
+    container_name: csc336-db
+    environment:
+      POSTGRES_USER: guestbook
+      POSTGRES_PASSWORD: guestbook
+      POSTGRES_DB: guestbook
+    networks:
+      - csc336net
+
+  app:
+    build: ./app
+    image: csc336-app
+    container_name: csc336-app
+    environment:
+      DATABASE_URL: postgresql://guestbook:guestbook@db:5432/guestbook
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+    networks:
+      - csc336net
+
+networks:
+  csc336net:
